@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+// const token = "REDACTED_SECRET";
 const token = "REDACTED_SECRET";
 const key = "apiKey";
 const apiBaseUrl = "https://api.spoonacular.com";
