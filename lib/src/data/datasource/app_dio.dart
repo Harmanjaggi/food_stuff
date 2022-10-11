@@ -5,8 +5,8 @@ import 'dio_adapter_stub.dart'
     if (dart.library.io) 'default_adapter.dart'
     if (dart.library.js) 'broswer_adapter.dart';
 
-// const token = "REDACTED_SECRET";
 const token = "REDACTED_SECRET";
+// const token = "REDACTED_SECRET";
 // const token = "REDACTED_SECRET";
 const key = "apiKey";
 const apiBaseUrl = "https://api.spoonacular.com";
@@ -28,7 +28,7 @@ class DioClient with DioMixin implements Dio {
     httpClientAdapter = getAdapter();
   }
 
-  Future<Response> getApi(
+  Future<Response> c(
     String endUrl, {
     Map<String, dynamic>? params,
     Options? options,
