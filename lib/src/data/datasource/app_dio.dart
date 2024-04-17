@@ -1,17 +1,17 @@
-import 'package:dio/adapter.dart';
-import 'package:dio/adapter_browser.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'dio_adapter_stub.dart'
+    if (dart.library.io) 'default_adapter.dart'
+    if (dart.library.js) 'broswer_adapter.dart';
 
-// const token = "REDACTED_SECRET";
 const token = "REDACTED_SECRET";
+// const token = "REDACTED_SECRET";
 // const token = "REDACTED_SECRET";
 const key = "apiKey";
 const apiBaseUrl = "https://api.spoonacular.com";
 
 final dioProvider = Provider((_) => DioClient.getInstance());
-
 
 class DioClient with DioMixin implements Dio {
   final String tag = "API CALL : ";
@@ -25,16 +25,10 @@ class DioClient with DioMixin implements Dio {
     if (kDebugMode) {
       interceptors.add(LogInterceptor(responseBody: true, requestBody: true));
     }
-
-    if (kIsWeb) {
-      httpClientAdapter = BrowserHttpClientAdapter();
-    } else {
-      httpClientAdapter = DefaultHttpClientAdapter();
-    }
+    httpClientAdapter = getAdapter();
   }
-  
 
-  Future<Response> getApi(
+  Future<Response> c(
     String endUrl, {
     Map<String, dynamic>? params,
     Options? options,
