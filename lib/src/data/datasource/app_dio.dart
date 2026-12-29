@@ -5,9 +5,7 @@ import 'dio_adapter_stub.dart'
     if (dart.library.io) 'default_adapter.dart'
     if (dart.library.js) 'broswer_adapter.dart';
 
-// const token = "REDACTED_SECRET";
-// const token = "REDACTED_SECRET";
-const token = "REDACTED_SECRET";
+const token = String.fromEnvironment('SPOONACULAR_API_KEY');
 const key = "apiKey";
 const apiBaseUrl = "https://api.spoonacular.com";
 
