@@ -1,16 +1,14 @@
-# food_stuff
+# Food-Stuff — Flutter Recipe Discovery App
 
-A new Flutter project.
+A clean, responsive recipe discovery application built with **Flutter**, featuring dynamic preparation guides, staggered grid layouts, and cached recipe imagery.
 
-## Getting Started
+## Tech Stack
+- **State Management:** `hooks_riverpod`, `flutter_hooks`
+- **Networking & Serialization:** `dio`, `freezed`, `json_serializable`
+- **UI & Persistence:** `flutter_staggered_grid_view`, `cached_network_image`, `google_fonts`, `shared_preferences`, `flutter_html`
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Running Locally
+```bash
+flutter pub get
+flutter run
+```
